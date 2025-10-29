@@ -114,7 +114,7 @@ for factor in ["DET", "RET", "FTR"]:
     if factor in df.columns:
         for delta in [-0.1, 0.1]:
             df_mod = df.copy()
-            df_mod[factor] = (df_mod[factor] * (1 + delta)).astype(int)
+            df_mod[factor] = df_mod[factor] * (1 + delta)
             df_mod["Complexity"] = df_mod.apply(determine_complexity, axis=1)
             df_mod["Weight"] = df_mod.apply(lambda r: WEIGHTS[r["Type"]][r["Complexity"]], axis=1)
             UFPC_mod = df_mod["Weight"].sum()
@@ -149,5 +149,5 @@ print("VAF =", round(VAF, 3))
 print("AFPC =", round(AFPC, 2))
 print("\n--- Sensitivity analysis ---")
 print(sensitivity_df)
-print("\n--- Reverse engineering estimation ---")
+print("--- Reverse engineering estimation ---")
 print(f"Given SLOC={SLOC}, estimated FP={estimated_FP:.2f}, UFPC={estimated_UFPC:.2f}")

@@ -51,7 +51,6 @@ class UseCasePoints:
         return UCP
 
 
-# Використовуємо твій клас
 actors = {"simple": 2, "average": 1, "complex": 1}
 usecases = {"simple": 3, "average": 2, "complex": 1}
 

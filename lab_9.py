@@ -61,4 +61,4 @@ with pd.ExcelWriter("DroneAI_Investment_Analysis.xlsx") as writer:
     df.to_excel(writer, sheet_name="Грошові потоки", index=False)
     indicators.to_excel(writer, sheet_name="Показники проекту", index=False)
 
-print("Файл DroneAI_Investment_Analysis.xlsx створено успішно!")
+print("Файл DroneAI_investment_analysis.xlsx створено успішно!")

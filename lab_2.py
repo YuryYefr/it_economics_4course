@@ -2,32 +2,32 @@
 import math
 import pandas as pd
 
-# --- Input sizes (KSLOC) to analyze ---
+# Input sizes (KSLOC) to analyze
 sizes = [5, 10, 20, 50]  # in KSLOC (thousands of source lines)
 
-# --- Basic COCOMO coefficients (from the provided tables) ---
+# Basic COCOMO coefficients (from the provided tables)
 basic_params = {
     "organic":    {"a": 2.4, "b": 1.05, "c": 2.5, "d": 0.38},
     "semidetached": {"a": 3.0, "b": 1.12, "c": 2.5, "d": 0.35},
     "embedded":   {"a": 3.6, "b": 1.20, "c": 2.5, "d": 0.32},
 }
 
-# --- Intermediate COCOMO coefficients (ai, bi) from table 3 ---
+# Intermediate COCOMO coefficients (ai, bi) from table 3
 intermediate_params = {
     "organic":    {"a": 3.2, "b": 1.05},
     "semidetached": {"a": 3.0, "b": 1.12},
     "embedded":   {"a": 2.8, "b": 1.20},
 }
-# For intermediate we choose EAF = 1.0 (nominal cost drivers)
+# For intermediate, we choose EAF = 1.0 (nominal cost drivers)
 
-# --- COCOMO II parameters (common calibration) ---
+# COCOMO II parameters
 A = 2.94
 B = 0.91  # baseline exponent
 C = 3.67  # schedule multiplier
 F = 0.28  # base schedule exponent
 
 # Choose Scale Factors (SF) numeric values from table 5 in the user's text.
-# We assume "high novelty" -> PREC = Very Low (6.20). Others nominal.
+# We assume "high novelty" -> PREC = Very Low (6.20). Others are nominal.
 SF_values = {
     "PREC": 6.20,  # Very Low (high novelty / little precedent)
     "FLEX": 3.04,  # Nominal
@@ -37,8 +37,7 @@ SF_values = {
 }
 SF_sum = sum(SF_values.values())
 
-# Early Design: choose 7 EMs. For nominal complexity but high novelty we pick plausible EMs:
-# We'll use Nominal (1.00) for many; some affected by novelty/complexity set slightly >1.
+# We'll use Nominal (1.00) for many
 early_EMs = {
     "PERS": 1.00,   # Personnel capability - nominal
     "PREX": 1.22,   # Personnel experience - Low (novelty reduces experience)
@@ -72,7 +71,7 @@ def basic_cocomo_pm_tm(ksloc, kind):
 def intermediate_cocomo_pm_tm(ksloc, kind, eaf=1.0):
     p = intermediate_params[kind]
     pm = p["a"] * (ksloc ** p["b"]) * eaf
-    # use same TM form as Basic with c=2.5 and d from basic table for the same kind
+    # use the same TM form as Basic with c=2.5 and d from basic table for the same kind
     d = basic_params[kind]["d"]
     c = basic_params[kind]["c"]
     tm = c * (pm ** d)
@@ -141,9 +140,8 @@ for ks in sizes:
 
 df = pd.DataFrame(rows)
 
-# Display a concise summary DataFrame to the user
 
-# Also print some example numeric results for KSLOC=10 as quick reference
+# some example numeric results for KSLOC=10
 example_1 = df[df["KSLOC"] == 10].reset_index(drop=True)
 print("Короткий приклад результатів для KSLOC = 10 (KSLOC = 10 тисяч рядків):")
 print(example_1.to_string(index=False))
